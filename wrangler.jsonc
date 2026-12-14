@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tot-samyi-otvet",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Ключи публичного демо общие на всех, поэтому запросы ограничены по IP.
+  "ratelimits": [
+    { "name": "JUDGE_LIMIT", "namespace_id": "4101", "simple": { "limit": 240, "period": 60 } },
+    { "name": "LLM_LIMIT", "namespace_id": "4102", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
